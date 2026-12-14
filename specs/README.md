@@ -2,6 +2,8 @@
 
 Each module folder has `spec.md` (functional requirements, no technical content) and `tasks.md` (detailed tasks, each traced to REQ IDs).
 
+Technology: Python with FastAPI (backend) and React (frontend). Technical details are in the `tasks.md` files only; see `00-shared/tasks.md`.
+
 ## Modules in build order
 
 | Module | Requirements |
