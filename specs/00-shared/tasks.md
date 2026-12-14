@@ -7,7 +7,7 @@ Technology stack (decided): Python with FastAPI for the backend and React for th
 - Depends on: T-00-5
 - Description: Store transactions, categories (user-created) and budgets so they survive closing and reopening the application. Load stored data at start. Save on every add, edit, delete, rename and budget change, so a change is never lost if the application is closed right after it. A failed save must not leave partially changed data visible.
 - Implementation:
-  - Backend: PostgreSQL database (connection string from the `DATABASE_URL` setting, no default credentials committed) accessed through SQLAlchemy 2.x with the `psycopg` driver. Schema is created and changed only through Alembic migrations, run as an explicit command and also checked at startup (the app refuses to start if the schema is behind). Foreign keys are enforced by PostgreSQL.
+  - Backend: PostgreSQL database (connection string from the `DATABASE_URL` setting, no default credentials committed) accessed through SQLAlchemy 2.x with the `psycopg` driver. Schema is created and changed only through Alembic migrations, run with `alembic upgrade head`. Foreign keys are enforced by PostgreSQL.
   - Backend: one database transaction per request (commit on success, roll back on any error) so a failed save leaves no partial change.
   - Tables: `categories`, `transactions`, `budget_versions` (defined in T-01-1, T-02-1 and T-05-3).
   - Tests: pytest creates data, reopens the application against the same database, and checks the data is present. Tests run against a real PostgreSQL test database (not an in-memory substitute) so SQL behaviour matches production; each test runs in a rolled-back transaction or a freshly migrated schema.
@@ -53,8 +53,8 @@ Technology stack (decided): Python with FastAPI for the backend and React for th
   - Backend: Python 3.12, FastAPI, Uvicorn, SQLAlchemy 2.x, psycopg 3, Alembic, Pydantic v2, pytest. Code split into `app/routers/` (one router per module: categories, transactions, totals, budgets, summary), `app/models.py`, `app/schemas.py`, `app/money.py`, `app/months.py`. Dependencies pinned in `backend/requirements.txt`.
   - Frontend: React with TypeScript, built with Vite, TanStack Query for server data, Vitest and React Testing Library. Vite dev server proxies `/api` to the backend.
   - API: all routes under `/api`. Automatic OpenAPI documentation stays enabled.
-  - Database: a `docker-compose.yml` at the repository root starts a local PostgreSQL 16 instance (development and tests, separate databases). Local credentials come from environment variables, not from committed files.
-  - Run: documented commands to start the database, run migrations, start the backend, start the frontend, and run both test suites.
+  - Database: uses a locally installed PostgreSQL (no Docker). Two databases are created by hand, one for development and one for tests, and their connection strings are set in the `DATABASE_URL` environment variable (development) and `TEST_DATABASE_URL` (tests). No credentials are committed.
+  - Run: documented commands to create the two databases, run migrations (`alembic upgrade head`), start the backend, start the frontend, and run both test suites.
 - Done when: both apps start, the frontend can call a health endpoint through the proxy, and both test suites run (even if with a single placeholder test).
 
 ## T-00-6 Common error handling
