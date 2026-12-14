@@ -183,6 +183,13 @@ The user can filter transactions by amount range.
   - Setting an amount range lists only transactions whose amount is within it.
   - Transactions outside the range are not listed.
 
+**REQ-060** | EXPLICIT
+The date range and amount range filters include their boundary values.
+- Acceptance criteria:
+  - A transaction dated exactly on the range's start date or end date is listed.
+  - A transaction whose amount equals exactly the range's minimum or maximum is listed.
+  - A transaction one day or 0.01 outside the range is not listed.
+
 **REQ-030** | EXPLICIT
 Search and all filters can be combined, and a transaction is listed only if it satisfies all of them.
 - Acceptance criteria:
@@ -279,6 +286,12 @@ The user can delete a budget.
 - Acceptance criteria:
   - After deletion, the budget is no longer tracked from the current month onward.
 
+**REQ-061** | EXPLICIT
+A newly created budget applies from the current month onward and not to past months.
+- Acceptance criteria:
+  - After a budget is created, the current month and later months are tracked against it.
+  - Earlier months show no budget for that category (or overall) and are not tracked.
+
 **REQ-046** | EXPLICIT
 For each budget and month, the application shows the amount spent, the amount remaining and the percentage used.
 - Acceptance criteria:
@@ -355,6 +368,17 @@ For a selected calendar month, the summary shows the category with the highest s
   - The category with the largest expense total in the month is identified.
   - The "Uncategorized" entry is a candidate when it has the largest total.
 
+**REQ-059** | EXPLICIT
+When two or more categories tie for the highest spending in a month, the summary shows all of the tied categories.
+- Acceptance criteria:
+  - With Food & Dining and Transport both at the highest total, both are shown as highest-spending categories.
+
+**REQ-062** | EXPLICIT
+For a month with no expenses, the summary shows a "no expenses" message in place of a highest-spending category.
+- Acceptance criteria:
+  - For a month with only income transactions, no category is shown as highest-spending, and a "no expenses" message is displayed.
+  - Total income and net for that month are still shown.
+
 **REQ-058** | EXPLICIT
 A month with no transactions shows zero totals and a "no transactions" message.
 - Acceptance criteria:
@@ -362,25 +386,7 @@ A month with no transactions shows zero totals and a "no transactions" message.
 
 ## Unresolved Requirements
 
-**REQ-059** | UNKNOWN
-Behaviour when two or more categories tie for the highest spending in a month is not defined.
-- Pending question: should all tied categories be shown, or one of them?
-- Acceptance criteria: to be defined after clarification.
-
-**REQ-060** | UNKNOWN
-Whether the date range and amount range filters include their boundary values is not defined.
-- Pending question: is a transaction exactly on the start or end date (or exactly at the minimum or maximum amount) included?
-- Acceptance criteria: to be defined after clarification.
-
-**REQ-061** | UNKNOWN
-Which months a newly created budget applies to is not defined (for example, whether it applies to past months or only from the current month).
-- Pending question: from which month does a newly created budget start applying?
-- Acceptance criteria: to be defined after clarification.
-
-**REQ-062** | UNKNOWN
-Behaviour when a month contains only income and no expenses, for the "highest spending category" in the summary, is not defined.
-- Pending question: should the summary show nothing, or a "no expenses" message?
-- Acceptance criteria: to be defined after clarification.
+None. All requirements are confirmed.
 
 ## Out of Scope
 
