@@ -15,7 +15,7 @@
 - Depends on: T-03-1, T-01-3
 - Description: Match the search text against the description and the category name, as a partial, case-insensitive match. Update the listed results after every change to the search text without a submit step. Category matching uses the current category name.
 - Implementation:
-  - Backend: query parameter `q`. Match the text against `description` and the category name with a case-insensitive partial match. SQLite `LIKE` is case-insensitive only for ASCII, so register a casefold SQL function (or filter in Python) to keep non-ASCII text case-insensitive. Escape `%` and `_` in the search text so they are matched literally.
+  - Backend: query parameter `q`. Match the text against `description` and the category name with a case-insensitive partial match. Use PostgreSQL `ILIKE` with an explicit escape character; escape `%`, `_` and the escape character in the search text so they are matched literally. Case-insensitivity for non-ASCII letters depends on the database's collation/locale, so create the database with a UTF-8 locale that handles it and cover an accented-letter case in tests.
   - Frontend: search box sends the request as the user types, debounced by about 250 ms, with no submit step. Out-of-date responses must not overwrite newer ones.
   - Tests: "foo" finds description "Food" and category "Food & Dining"; "FOO" same result; `%` matches only a literal percent sign.
 - Done when: "foo" finds a "Food" description and a "Food & Dining" category, "FOO" gives identical results, and non-matching transactions are not listed.

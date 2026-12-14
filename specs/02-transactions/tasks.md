@@ -5,7 +5,7 @@
 - Depends on: T-00-1, T-00-3, T-02-2
 - Description: Create a transaction from a type (income or expense), an amount and a date, with an optional description (any length) and an optional category. Date starts as today and any past or future date is accepted. If type, amount or date is missing, refuse and create nothing. Record the order in which transactions are added, because history uses it to order same-date transactions.
 - Implementation:
-  - Backend: `transactions` table with `id` (auto-increment, also the add order), `type` (`income` or `expense`), `amount_cents` (integer, greater than 0), `date` (ISO text), `description` (nullable text, no length limit), `category_id` (nullable). `POST /api/transactions` validates with Pydantic and returns 422 with a per-field message for a missing or invalid `type`, `amount` or `date`.
+  - Backend: `transactions` table with `id` (`BIGINT` identity column, also the add order), `type` (`income` or `expense`, enforced by an enum or check constraint), `amount_cents` (`BIGINT`, check constraint greater than 0), `date` (`DATE`), `description` (nullable text, no length limit), `category_id` (nullable). `POST /api/transactions` validates with Pydantic and returns 422 with a per-field message for a missing or invalid `type`, `amount` or `date`.
   - Frontend: add form with type, amount, date (pre-filled with the browser's local today), description and category. Required fields are checked before submit and server errors are shown per field.
   - Tests: valid create; each missing required field returns 422 and creates no row; past and future dates accepted.
 - Done when: a valid transaction appears in the history with the entered values, and each missing required field blocks saving.
