@@ -10,7 +10,7 @@ Technology stack (decided): Python with FastAPI for the backend and React for th
   - Backend: PostgreSQL database (connection string from the `DATABASE_URL` setting, no default credentials committed) accessed through SQLAlchemy 2.x with the `psycopg` driver. Schema is created and changed only through Alembic migrations, run as an explicit command and also checked at startup (the app refuses to start if the schema is behind). Foreign keys are enforced by PostgreSQL.
   - Backend: one database transaction per request (commit on success, roll back on any error) so a failed save leaves no partial change.
   - Tables: `categories`, `transactions`, `budget_versions` (defined in T-01-1, T-02-1 and T-05-3).
-  - Tests: pytest creates data, reopens the application against the same database file, and checks the data is present. Tests run against a real PostgreSQL test database (not an in-memory substitute) so SQL behaviour matches production; each test runs in a rolled-back transaction or a freshly migrated schema.
+  - Tests: pytest creates data, reopens the application against the same database, and checks the data is present. Tests run against a real PostgreSQL test database (not an in-memory substitute) so SQL behaviour matches production; each test runs in a rolled-back transaction or a freshly migrated schema.
 - Done when: data created in one session is fully present in the next session (all acceptance criteria of REQ-010).
 
 ## T-00-2 Single user without login
